@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Course Player | Radical_ Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Lexend+Mega:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Lexend Mega', sans-serif; overflow: hidden; background-color: #ffffff; }
+        .brutal-shadow-sm { box-shadow: 4px 4px 0px 0px #000; }
+        .brutal-btn:active { box-shadow: 0px 0px 0px 0px #000; transform: translate(4px, 4px); }
+        
+        /* W3Schools / GfG style reading typography */
+        .article-content { 
+            white-space: pre-wrap; 
+            font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.8; 
+            font-size: 1.125rem;
+            color: #111827;
+        }
+        
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f3f4f6; }
+        ::-webkit-scrollbar-thumb { background: #9ca3af; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #4b5563; }
+    </style>
+</head>
+<body class="text-black h-screen flex flex-col">
+
+    <nav class="bg-gray-100 border-b-4 border-black p-4 flex justify-between items-center z-20 shrink-0">
+        <div class="flex items-center gap-4">
+            <a th:href="@{/student/dashboard}" class="bg-black text-white px-4 py-2 font-black uppercase text-xs hover:bg-gray-800 transition-colors brutal-shadow-sm brutal-btn border-2 border-black">
+                &larr; Back to Desk
+            </a>
+            <span class="font-black text-xl uppercase tracking-tighter hidden md:inline">Radical_ <span class="text-pink-500">Player</span></span>
+        </div>
+        <div class="font-black uppercase text-lg truncate px-4 bg-yellow-300 py-1 border-2 border-black brutal-shadow-sm" th:text="${course.title}">Course Title</div>
+    </nav>
+
+    <div class="flex-grow flex overflow-hidden w-full">
+        
+        <div id="course-sidebar" class="bg-gray-50 overflow-y-auto shrink-0 hidden md:block z-10" style="width: 320px;">
+            
+            <div class="p-4 bg-black text-white font-black uppercase text-sm tracking-widest sticky top-0 z-10">
+                Course Syllabus
+            </div>
+
+            <div th:if="${course.modules != null}">
+                <div th:each="moduleObj:${course.modules}">
+                    
+                    <div class="bg-gray-200 px-4 py-3 font-black uppercase text-xs text-gray-600 border-b border-gray-300">
+                        <span th:text="${moduleObj.title}">Section 1</span>
+                    </div>
+                    
+                    <div th:if="${moduleObj.lessons != null and not #lists.isEmpty(moduleObj.lessons)}">
+                        <a th:each="lessonObj:${moduleObj.lessons}" 
+                           th:href="@{'/student/courses/' + ${course.id} + '/play?lessonId=' + ${lessonObj.id}}"
+                           th:classappend="${currentLesson != null and currentLesson.id == lessonObj.id} ? 'bg-lime-300 border-l-8 border-black font-black' : 'hover:bg-gray-100 font-bold'"
+                           class="block px-4 py-3 border-b border-gray-200 text-sm transition-colors relative">
+                           
+                           <div class="flex items-center justify-between">
+                               <span th:text="${lessonObj.title}" class="truncate pr-2 w-full">Lesson 1</span>
+                               
+                               <i th:if="${completedLessons != null and #sets.contains(completedLessons, lessonObj)}" class="fas fa-check-circle text-green-600 shrink-0"></i>
+                           </div>
+                        </a>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+
+        <div id="drag-resizer" class="w-2 bg-black cursor-col-resize hover:bg-pink-400 transition-colors shrink-0 hidden md:flex flex-col items-center justify-center z-20 shadow-md">
+            <div class="flex flex-col gap-1 opacity-60">
+                <div class="w-1 h-1 bg-white rounded-full"></div>
+                <div class="w-1 h-1 bg-white rounded-full"></div>
+                <div class="w-1 h-1 bg-white rounded-full"></div>
+            </div>
+        </div>
+        
+        <div class="flex-grow overflow-y-auto bg-white relative">
+            
+            <div th:if="${currentLesson == null}" class="p-12 text-center max-w-2xl mx-auto mt-10">
+                <i class="fas fa-tools text-6xl mb-4 text-gray-300"></i>
+                <h2 class="text-2xl font-black uppercase mb-4">Course is under construction!</h2>
+                <p class="font-bold text-gray-600">The instructor hasn't uploaded any lessons yet.</p>
+            </div>
+             
+            <div th:if="${currentLesson != null}" class="max-w-4xl mx-auto p-6 md:p-12 lg:p-16 min-h-full flex flex-col">
+                
+                <div class="mb-8 border-b-2 border-gray-200 pb-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="bg-gray-200 text-gray-600 px-2 py-1 font-black uppercase text-[10px] tracking-widest rounded-sm" th:text="${currentLesson.contentType}">TYPE</span>
+                        <a th:if="${currentLesson.contentType == 'PDF'}" th:href="@{${currentLesson.fileUrl}}" target="_blank" class="text-blue-600 font-bold text-sm hover:underline">
+                            <i class="fas fa-external-link-alt"></i> Open PDF in new tab
+                        </a>
+                    </div>
+                    <h1 class="text-4xl md:text-5xl font-black mb-2" th:text="${currentLesson.title}">Lesson Title</h1>
+                </div>
+                  
+                <div th:if="${currentLesson.contentType == 'Text'}" class="article-content flex-grow" th:text="${currentLesson.textContent}">
+                    Article text goes here...
+                </div>
+                  
+                <div th:if="${currentLesson.contentType == 'PDF'}" class="w-full flex-grow flex flex-col min-h-[700px]">
+                    <iframe th:src="@{${currentLesson.fileUrl}}" class="w-full flex-grow border-2 border-gray-300" frameborder="0"></iframe>
+                </div>
+                
+                <div class="mt-16 pt-8 border-t-2 border-gray-200 flex flex-col sm:flex-row justify-between items-center gap-6 pb-12">
+                    
+                    <form th:action="@{'/student/courses/' + ${course.id} + '/lessons/' + ${currentLesson.id} + '/complete'}" method="POST" class="m-0 w-full sm:w-auto">
+                        
+                        <button th:if="${completedLessons == null or !#sets.contains(completedLessons, currentLesson)}" type="submit" class="w-full sm:w-auto bg-green-500 text-white px-8 py-4 font-bold text-lg hover:bg-green-600 cursor-pointer transition-colors shadow-md rounded-sm">
+                            Mark as Complete <i class="fas fa-check ml-2"></i>
+                        </button>
+                        <div class="mt-12 pt-8 border-t-4 border-black">
+                    <h3 class="text-2xl font-black uppercase mb-6 flex items-center">
+                        <i class="fas fa-comments mr-3 text-pink-500"></i> Discussion
+                    </h3>
+
+                    <div class="space-y-4 mb-8">
+                        <div th:each="comment : ${currentLesson.comments}" class="border-4 border-black p-4 brutal-shadow-sm transition-colors"
+                             th:classappend="${comment.author.role.name() == 'INSTRUCTOR'} ? 'bg-cyan-100' : 'bg-yellow-50'">
+                            <div class="flex justify-between items-start mb-2 border-b-2 border-black border-dashed pb-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="font-black uppercase text-sm" th:text="${comment.author.name}">Name</span>
+                                    <span th:if="${comment.author.role.name() == 'INSTRUCTOR'}" class="bg-black text-white text-[10px] px-2 py-0.5 font-black uppercase tracking-widest">Instructor</span>
+                                </div>
+                                <span class="text-xs font-bold text-gray-500" th:text="${#temporals.format(comment.createdAt, 'MMM dd, HH:mm')}">Time</span>
+                            </div>
+                            <p class="font-bold text-gray-800 whitespace-pre-wrap" th:text="${comment.content}">Message</p>
+                        </div>
+
+                        <div th:if="${#lists.isEmpty(currentLesson.comments)}" class="bg-gray-50 border-4 border-black border-dashed p-6 text-center text-gray-500 font-bold uppercase text-sm">
+                            No questions yet. Be the first to ask!
+                        </div>
+                    </div>
+
+                    <form th:action="@{'/student/courses/' + ${course.id} + '/lessons/' + ${currentLesson.id} + '/comment'}" method="POST" class="bg-gray-100 border-4 border-black p-4 brutal-shadow-sm">
+                        <label class="block font-black uppercase text-xs mb-2 text-gray-600">Post a Question or Comment</label>
+                        <textarea name="content" rows="3" required class="w-full bg-white border-4 border-black p-3 font-bold focus:outline-none focus:bg-pink-50 mb-4" placeholder="Type your query here..."></textarea>
+                        <button type="submit" class="bg-yellow-300 border-4 border-black px-6 py-2 font-black uppercase text-sm brutal-btn hover:bg-yellow-400 brutal-shadow-sm cursor-pointer">
+                            Send Message <i class="fas fa-paper-plane ml-1"></i>
+                        </button>
+                    </form>
+                </div>
+
+                        <button th:if="${completedLessons != null and #sets.contains(completedLessons, currentLesson)}" type="button" class="w-full sm:w-auto bg-gray-100 text-green-700 px-8 py-4 font-bold text-lg cursor-not-allowed border border-green-200 rounded-sm">
+                            <i class="fas fa-check-circle mr-2"></i> Lesson Completed
+                        </button>
+
+                    </form>
+                    
+                    <div class="text-gray-400 font-bold text-sm italic">
+                        Select next lesson from the sidebar &rarr;
+                    </div>
+                </div>
+
+            </div>
+            
+        </div>
+    </div>
+
+    <script>
+        const sidebar = document.getElementById('course-sidebar');
+        const resizer = document.getElementById('drag-resizer');
+
+        let isResizing = false;
+
+        // When the user clicks down on the black bar...
+        resizer.addEventListener('mousedown', (e) => {
+            isResizing = true;
+            document.body.style.cursor = 'col-resize';
+            // Disable text highlighting while dragging so it doesn't look messy
+            document.body.style.userSelect = 'none'; 
+        });
+
+        // When the user moves their mouse...
+        document.addEventListener('mousemove', (e) => {
+            if (!isResizing) return;
+            
+            // Calculate the new width based on mouse X position
+            let newWidth = e.clientX;
+            
+            // Set safety boundaries so they can't break the layout
+            // Minimum 200px wide, Maximum 50% of the window
+            if (newWidth < 200) newWidth = 200;
+            if (newWidth > window.innerWidth * 0.5) newWidth = window.innerWidth * 0.5;
+            
+            sidebar.style.width = newWidth + 'px';
+        });
+
+        // When the user lets go of the mouse button...
+        document.addEventListener('mouseup', () => {
+            if (isResizing) {
+                isResizing = false;
+                document.body.style.cursor = 'default';
+                // Re-enable text highlighting
+                document.body.style.userSelect = 'auto';
+            }
+        });
+    </script>
+</body>
+</html>

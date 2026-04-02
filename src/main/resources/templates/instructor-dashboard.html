@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instructor Dashboard | Radical_</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Lexend+Mega:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Lexend Mega', sans-serif; background-color: #f3f4f6; }
+        .brutal-shadow { box-shadow: 8px 8px 0px 0px #000; }
+        .brutal-shadow-sm { box-shadow: 4px 4px 0px 0px #000; }
+        .brutal-btn { transition: transform 0.1s, box-shadow 0.1s; }
+        .brutal-btn:active {
+            box-shadow: 0px 0px 0px 0px #000;
+            transform: translate(4px, 4px);
+        }
+    </style>
+
+    <script>
+        window.addEventListener('pageshow', function (event) {
+            if (event.persisted) {
+                window.location.reload();
+            }
+        });
+    </script>
+</head>
+<body class="text-black">
+
+    <nav class="sticky top-0 z-50 bg-[#f3f4f6] border-b-4 border-black px-4 md:px-8 py-5 mb-8">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            
+            <a th:href="@{/}" class="bg-orange-400 text-black border-4 border-black brutal-shadow-sm px-4 py-2 font-black text-xl uppercase italic hover:bg-orange-500 transition-colors">
+                Radical_ Studio
+            </a>
+            
+            <div class="hidden md:flex space-x-8 items-center">
+                <a th:href="@{/instructor/dashboard}" class="font-bold text-lg border-b-4 border-teal-400">Dashboard</a>
+                <a th:href="@{/instructor/courses}" class="font-bold text-lg border-b-4 border-transparent hover:border-teal-400 transition-all">My Courses</a>
+            </div>
+            
+            <div class="flex items-center space-x-6">
+                <div class="hidden sm:flex items-center space-x-3 bg-white border-4 border-black px-4 py-2 brutal-shadow-sm">
+                    <i class="fas fa-chalkboard-teacher text-xl text-orange-500"></i>
+                    <span class="font-black uppercase text-sm" th:text="${user.name}">Instructor Name</span>
+                </div>
+                
+                <form th:action="@{/logout}" method="POST" class="m-0">
+                    <button type="submit" class="bg-black text-white border-4 border-black px-6 py-2.5 font-bold brutal-shadow-sm hover:bg-gray-800 brutal-btn uppercase text-sm">
+                        Log Out
+                    </button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 md:px-8 pb-24">
+        
+        <header class="mb-12">
+            <h1 class="text-4xl md:text-5xl font-black uppercase tracking-tighter mb-8">
+                Creator Studio, <br> <span class="text-teal-500" th:text="${user.name}">Maestro</span>.
+            </h1>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <div class="bg-teal-300 border-4 border-black brutal-shadow p-6 flex items-center justify-between group hover:-translate-y-1 transition-transform">
+                    <div>
+                        <p class="font-bold uppercase text-sm">Published Courses</p>
+                        <p class="text-4xl font-black mt-2" th:text="${totalCourses}">0</p>
+                    </div>
+                    <i class="fas fa-video text-5xl opacity-50 group-hover:opacity-100 transition-opacity"></i>
+                </div>
+                
+                <div class="bg-yellow-300 border-4 border-black brutal-shadow p-6 flex items-center justify-between group hover:-translate-y-1 transition-transform">
+                    <div>
+                        <p class="font-bold uppercase text-sm">Total Students</p>
+                        <p class="text-4xl font-black mt-2" th:text="${totalStudents}">0</p>
+                    </div>
+                    <i class="fas fa-user-graduate text-5xl opacity-50 group-hover:opacity-100 transition-opacity"></i>
+                </div>
+                
+                <div class="bg-pink-300 border-4 border-black brutal-shadow p-6 flex items-center justify-between group hover:-translate-y-1 transition-transform">
+                    <div>
+                        <p class="font-bold uppercase text-sm">Avg. Rating</p>
+                        <p class="text-4xl font-black mt-2"><span th:text="${averageRating}">0.0</span> <span class="text-lg">/ 5</span></p>
+                    </div>
+                    <i class="fas fa-star text-5xl opacity-50 group-hover:opacity-100 transition-opacity"></i>
+                </div>
+            </div>
+        </header>
+
+        <section class="mb-16">
+            <div class="flex justify-between items-end mb-8 border-b-4 border-black pb-4">
+                <h2 class="text-3xl font-black uppercase flex items-center">
+                    <i class="fas fa-bolt text-black mr-3"></i> Quick Actions
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <div class="bg-orange-400 border-4 border-black brutal-shadow p-8 flex flex-col h-full">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-white border-4 border-black flex items-center justify-center mr-4">
+                            <i class="fas fa-plus text-xl text-black"></i>
+                        </div>
+                        <h3 class="text-2xl font-black uppercase">Draft New Course</h3>
+                    </div>
+                    <p class="font-bold text-black mb-8 flex-grow">Start building your next masterpiece. Upload videos, create quizzes, and set your pricing.</p>
+                    <a th:href="@{/instructor/courses/create}" class="block text-center w-full bg-white text-black border-4 border-black brutal-shadow-sm p-4 font-black uppercase brutal-btn hover:bg-gray-100">
+                        Create Course &rarr;
+                    </a>
+                </div>
+
+                <div class="bg-white border-4 border-black brutal-shadow p-8 flex flex-col h-full">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-teal-300 border-4 border-black flex items-center justify-center mr-4">
+                            <i class="fas fa-edit text-xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-black uppercase">Manage Content</h3>
+                    </div>
+                    <p class="font-bold text-gray-600 mb-8 flex-grow">Edit existing curriculum, reply to student Q&A, and update course materials.</p>
+                    <a th:href="@{/instructor/courses}" class="block text-center w-full bg-teal-300 border-4 border-black brutal-shadow-sm p-4 font-black uppercase brutal-btn hover:bg-teal-400">
+                        View My Courses &rarr;
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>

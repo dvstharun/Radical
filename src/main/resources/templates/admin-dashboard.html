@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Radical_</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Lexend+Mega:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Lexend Mega', sans-serif; background-color: #f3f4f6; }
+        .brutal-shadow { box-shadow: 8px 8px 0px 0px #000; }
+        .brutal-shadow-sm { box-shadow: 4px 4px 0px 0px #000; }
+        .brutal-btn { transition: transform 0.1s, box-shadow 0.1s; }
+        .brutal-btn:active {
+            box-shadow: 0px 0px 0px 0px #000;
+            transform: translate(4px, 4px);
+        }
+    </style>
+
+    <script>
+        window.addEventListener('pageshow', function (event) {
+            if (event.persisted) {
+                window.location.reload();
+            }
+        });
+    </script>
+</head>
+<body class="text-black">
+
+    <nav class="sticky top-0 z-50 bg-[#f3f4f6] border-b-4 border-black px-4 md:px-8 py-5 mb-8">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            
+            <a th:href="@{/}" class="bg-red-500 text-white border-4 border-black brutal-shadow-sm px-4 py-2 font-black text-xl uppercase italic hover:bg-red-600 transition-colors">
+                Radical_ Admin
+            </a>
+            
+            <div class="hidden md:flex space-x-8 items-center">
+                <a th:href="@{/admin/dashboard}" class="font-bold text-lg border-b-4 border-purple-500">Overview</a>
+                <a th:href="@{#}" class="font-bold text-lg border-b-4 border-transparent hover:border-purple-500 transition-all">Manage Users</a>
+                <a th:href="@{#}" class="font-bold text-lg border-b-4 border-transparent hover:border-purple-500 transition-all">Review Courses</a>
+            </div>
+            
+            <div class="flex items-center space-x-6">
+                <div class="hidden sm:flex items-center space-x-3 bg-white border-4 border-black px-4 py-2 brutal-shadow-sm">
+                    <i class="fas fa-user-shield text-xl text-red-500"></i>
+                    <span class="font-black uppercase text-sm" th:text="${user.name}">Admin Name</span>
+                </div>
+                
+                <form th:action="@{/logout}" method="POST" class="m-0">
+                    <button type="submit" class="bg-black text-white border-4 border-black px-6 py-2.5 font-bold brutal-shadow-sm hover:bg-gray-800 brutal-btn uppercase text-sm">
+                        Log Out
+                    </button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 md:px-8 pb-24">
+        
+        <header class="mb-12">
+            <h1 class="text-4xl md:text-5xl font-black uppercase tracking-tighter mb-8">
+                System Overview, <br/> <span class="text-red-500" th:text="${user.name}">Commander</span>.
+            </h1>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-purple-400 border-4 border-black brutal-shadow p-6 flex items-center justify-between group hover:-translate-y-1 transition-transform">
+                    <div>
+                        <p class="font-bold uppercase text-sm">Total Students</p>
+                        <p class="text-4xl font-black mt-2" th:text="${totalStudents}">500</p>
+                    </div>
+                    <i class="fas fa-users text-5xl opacity-50 group-hover:opacity-100 transition-opacity"></i>
+                </div>
+                
+                <div class="bg-orange-400 border-4 border-black brutal-shadow p-6 flex items-center justify-between group hover:-translate-y-1 transition-transform">
+                    <div>
+                        <p class="font-bold uppercase text-sm">Total Instructors</p>
+                        <p class="text-4xl font-black mt-2" th:text="${totalInstructors}">25</p>
+                    </div>
+                    <i class="fas fa-chalkboard-teacher text-5xl opacity-50 group-hover:opacity-100 transition-opacity"></i>
+                </div>
+                
+                <div class="bg-blue-400 border-4 border-black brutal-shadow p-6 flex items-center justify-between group hover:-translate-y-1 transition-transform">
+                    <div>
+                        <p class="font-bold uppercase text-sm">Platform Courses</p>
+                        <p class="text-4xl font-black mt-2" th:text="${totalCourses}">40</p>
+                    </div>
+                    <i class="fas fa-layer-group text-5xl opacity-50 group-hover:opacity-100 transition-opacity"></i>
+                </div>
+            </div>
+        </header>
+
+        <section>
+            <div class="flex justify-between items-end mb-8 border-b-4 border-black pb-4">
+                <h2 class="text-3xl font-black uppercase flex items-center">
+                    <i class="fas fa-terminal text-black mr-3"></i> Quick Actions
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <div class="bg-white border-4 border-black brutal-shadow p-8 flex flex-col h-full">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-yellow-300 border-4 border-black flex items-center justify-center mr-4">
+                            <i class="fas fa-user-edit text-xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-black uppercase">User Management</h3>
+                    </div>
+                    <p class="font-bold text-gray-600 mb-8 flex-grow">Promote users to instructors, ban bad actors, or reset passwords. Keep the ecosystem clean.</p>
+                    <a th:href="@{#}" class="block text-center w-full bg-yellow-300 border-4 border-black brutal-shadow-sm p-4 font-black uppercase brutal-btn hover:bg-yellow-400">
+                        Manage Users &rarr;
+                    </a>
+                </div>
+
+                <div class="bg-white border-4 border-black brutal-shadow p-8 flex flex-col h-full">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-pink-400 border-4 border-black flex items-center justify-center mr-4">
+                            <i class="fas fa-video text-xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-black uppercase">Course Moderation</h3>
+                    </div>
+                    <p class="font-bold text-gray-600 mb-8 flex-grow">Review pending course submissions from instructors. Approve quality content or reject spam.</p>
+                    <a th:href="@{#}" class="block text-center w-full bg-pink-400 border-4 border-black brutal-shadow-sm p-4 font-black uppercase brutal-btn hover:bg-pink-500">
+                        Review Courses &rarr;
+                    </a>
+                </div>
+
+                <div class="bg-white border-4 border-black brutal-shadow p-8 flex flex-col h-full">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-purple-400 border-4 border-black flex items-center justify-center mr-4">
+                            <i class="fas fa-chalkboard-teacher text-xl text-black"></i>
+                        </div>
+                        <h3 class="text-2xl font-black uppercase">Mint Instructor</h3>
+                    </div>
+                    <p class="font-bold text-gray-600 mb-8 flex-grow">Manually create an instructor account. They will bypass the standard student registration flow.</p>
+                    <a th:href="@{/admin/create-instructor}" class="block text-center w-full bg-purple-400 border-4 border-black brutal-shadow-sm p-4 font-black uppercase brutal-btn hover:bg-purple-500">
+                        Create Instructor &rarr;
+                    </a>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>

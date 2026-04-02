@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mint Instructor | Radical_ Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Lexend+Mega:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Lexend Mega', sans-serif; background-color: #f3f4f6; }
+        .brutal-shadow { box-shadow: 8px 8px 0px 0px #000; }
+        .brutal-shadow-sm { box-shadow: 4px 4px 0px 0px #000; }
+        .brutal-btn { transition: transform 0.1s, box-shadow 0.1s; }
+        .brutal-btn:active { box-shadow: 0px 0px 0px 0px #000; transform: translate(4px, 4px); }
+    </style>
+</head>
+<body class="text-black min-h-screen flex items-center justify-center p-4">
+
+    <div class="bg-white border-4 border-black brutal-shadow p-8 md:p-12 w-full max-w-xl">
+        
+        <div class="flex items-center mb-8 border-b-4 border-black pb-4">
+            <i class="fas fa-chalkboard-teacher text-4xl text-purple-500 mr-4"></i>
+            <h1 class="text-3xl font-black uppercase">Mint Instructor</h1>
+        </div>
+
+        <p class="font-bold text-gray-600 mb-8">Grant teaching privileges to a new user. They will be able to upload courses and manage students.</p>
+
+        <form th:action="@{/admin/create-instructor}" th:object="${instructor}" method="POST" class="space-y-6">
+            
+            <div>
+                <label class="block font-black uppercase text-sm mb-2">Full Name</label>
+                <input type="text" th:field="*{name}" class="w-full bg-gray-50 border-4 border-black p-3 font-bold focus:outline-none focus:bg-yellow-100 transition-colors" placeholder="e.g. John Doe">
+                <p th:if="${#fields.hasErrors('name')}" th:errors="*{name}" class="text-red-500 font-bold mt-1 text-sm"></p>
+            </div>
+
+            <div>
+                <label class="block font-black uppercase text-sm mb-2">Email Address</label>
+                <input type="email" th:field="*{email}" class="w-full bg-gray-50 border-4 border-black p-3 font-bold focus:outline-none focus:bg-yellow-100 transition-colors" placeholder="instructor@radical.com">
+                <p th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="text-red-500 font-bold mt-1 text-sm"></p>
+            </div>
+
+            <div>
+                <label class="block font-black uppercase text-sm mb-2">Temporary Password</label>
+                <input type="password" th:field="*{password}" class="w-full bg-gray-50 border-4 border-black p-3 font-bold focus:outline-none focus:bg-yellow-100 transition-colors" placeholder="••••••••">
+                <p th:if="${#fields.hasErrors('password')}" th:errors="*{password}" class="text-red-500 font-bold mt-1 text-sm"></p>
+            </div>
+
+            <div class="pt-4 flex gap-4">
+                <a th:href="@{/admin/dashboard}" class="block w-1/3 text-center bg-gray-200 border-4 border-black brutal-shadow-sm p-4 font-black uppercase brutal-btn hover:bg-gray-300">
+                    Cancel
+                </a>
+                <button type="submit" class="block w-2/3 bg-purple-400 text-black border-4 border-black brutal-shadow-sm p-4 font-black uppercase brutal-btn hover:bg-purple-500 cursor-pointer">
+                    Authorize Instructor &rarr;
+                </button>
+            </div>
+        </form>
+
+    </div>
+
+</body>
+</html>

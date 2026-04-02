@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Course Roster | Radical_ Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Lexend+Mega:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Lexend Mega', sans-serif; background-color: #f3f4f6; }
+        .brutal-shadow { box-shadow: 8px 8px 0px 0px #000; }
+        .brutal-shadow-sm { box-shadow: 4px 4px 0px 0px #000; }
+        .brutal-btn { transition: transform 0.1s, box-shadow 0.1s; }
+        .brutal-btn:active { box-shadow: 0px 0px 0px 0px #000; transform: translate(4px, 4px); }
+    </style>
+</head>
+<body class="text-black min-h-screen p-4 md:p-8 max-w-6xl mx-auto">
+
+    <div class="mb-6">
+        <a th:href="@{/instructor/courses}" class="inline-block bg-white text-black border-4 border-black brutal-shadow-sm px-4 py-2 font-black uppercase text-sm brutal-btn hover:bg-gray-100">
+            &larr; Back to Courses
+        </a>
+    </div>
+
+    <div class="bg-purple-400 border-4 border-black brutal-shadow p-6 md:p-8 mb-10 flex flex-col md:flex-row justify-between md:items-center gap-4 relative overflow-hidden">
+        <div class="z-10">
+            <p class="font-bold uppercase text-sm tracking-widest mb-1">Course Roster</p>
+            <h1 class="text-3xl md:text-4xl font-black uppercase" th:text="${course.title}">Course Title</h1>
+            <p class="mt-2 font-bold bg-white border-2 border-black inline-block px-3 py-1 text-xs uppercase" th:text="${enrolledStudents.size() + ' Active Students'}">0 Active Students</p>
+        </div>
+        <i class="fas fa-users text-8xl opacity-20 absolute right-0 -bottom-4 transform rotate-12 z-0"></i>
+    </div>
+
+    <div th:if="${#lists.isEmpty(enrolledStudents)}" class="bg-white border-4 border-black border-dashed p-12 text-center max-w-2xl mx-auto brutal-shadow-sm">
+        <i class="fas fa-ghost text-6xl mb-4 text-gray-300"></i>
+        <h2 class="text-2xl font-black uppercase mb-2">No students yet!</h2>
+        <p class="font-bold text-gray-500 uppercase text-sm">Once students add this course to their desk, they will appear here.</p>
+    </div>
+
+    <div th:if="${not #lists.isEmpty(enrolledStudents)}" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <div th:each="student : ${enrolledStudents}" class="bg-white border-4 border-black brutal-shadow-sm flex flex-col hover:-translate-y-1 transition-transform group">
+            
+            <div class="p-6 border-b-4 border-black flex items-center gap-4 bg-gray-50">
+                <div class="w-12 h-12 bg-black text-white flex items-center justify-center font-black text-xl border-2 border-black shrink-0 shadow-[2px_2px_0px_0px_rgba(236,72,153,1)] group-hover:shadow-[4px_4px_0px_0px_rgba(236,72,153,1)] transition-shadow">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="overflow-hidden">
+                    <h3 class="text-lg font-black uppercase truncate" th:text="${student.name}">Student Name</h3>
+                    <p class="text-xs font-bold text-gray-500 uppercase tracking-widest" th:text="'ID: #' + ${student.id}">ID: #1</p>
+                </div>
+            </div>
+
+            <div class="p-6 flex-grow flex flex-col justify-center">
+                <div class="flex justify-between items-end mb-2">
+                    <span class="font-black uppercase text-xs text-gray-500">Course Progress</span>
+                    <span class="font-black text-lime-600 text-sm" th:text="${studentProgress.get(student.id)} + '%'">0%</span>
+                </div>
+                
+                <div class="w-full bg-gray-200 border-2 border-black h-5 relative">
+                    <div class="bg-lime-400 h-full border-r-2 border-black transition-all duration-500 flex items-center justify-end overflow-hidden" th:style="'width: ' + ${studentProgress.get(student.id)} + '%'">
+                        <div class="w-full h-full opacity-20" style="background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, #000 10px, #000 20px);"></div>
+                    </div>
+                </div>
+
+                <div class="mt-4 text-center">
+                    <span th:if="${studentProgress.get(student.id) == 100}" class="bg-yellow-300 border-2 border-black px-3 py-1 text-[10px] font-black uppercase tracking-widest"><i class="fas fa-award mr-1"></i> Certified</span>
+                    <span th:if="${studentProgress.get(student.id) > 0 and studentProgress.get(student.id) < 100}" class="bg-cyan-200 border-2 border-black px-3 py-1 text-[10px] font-black uppercase tracking-widest text-cyan-800"><i class="fas fa-spinner fa-spin mr-1"></i> In Progress</span>
+                    <span th:if="${studentProgress.get(student.id) == 0}" class="bg-gray-200 border-2 border-black px-3 py-1 text-[10px] font-black uppercase tracking-widest text-gray-500">Not Started</span>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

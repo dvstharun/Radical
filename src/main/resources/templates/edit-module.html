@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Module | Radical_ Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend+Mega:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Lexend Mega', sans-serif; background-color: #f3f4f6; }
+        .brutal-shadow-sm { box-shadow: 4px 4px 0px 0px #000; }
+        .brutal-btn:active { box-shadow: 0px 0px 0px 0px #000; transform: translate(4px, 4px); }
+    </style>
+</head>
+<body class="text-black min-h-screen p-4 md:p-12 flex justify-center items-start">
+
+    <div class="w-full max-w-xl">
+        <a th:href="@{'/instructor/courses/' + ${course.id} + '/modules'}" class="inline-block bg-white text-black border-4 border-black brutal-shadow-sm px-4 py-2 font-black uppercase text-sm brutal-btn hover:bg-gray-100 mb-8">
+            &larr; Back to Modules
+        </a>
+
+        <div class="bg-yellow-300 border-4 border-black brutal-shadow-sm p-8">
+            <h1 class="text-3xl font-black uppercase mb-2">Edit Module</h1>
+            <p class="font-bold text-gray-700 uppercase text-sm mb-6">Updating section for: <span th:text="${course.title}">Course</span></p>
+
+            <form th:action="@{'/instructor/courses/' + ${course.id} + '/modules/' + ${module.id} + '/edit'}" th:object="${module}" method="POST">
+                
+                <label class="block font-black uppercase text-sm mb-2">Module Title</label>
+                <input type="text" th:field="*{title}" required class="w-full bg-white border-4 border-black p-4 font-bold focus:outline-none focus:bg-pink-100 mb-8" placeholder="e.g. Introduction">
+
+                <button type="submit" class="w-full bg-black text-white border-4 border-black p-4 font-black uppercase text-lg brutal-btn hover:bg-zinc-800 cursor-pointer">
+                    Save Changes
+                </button>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>
